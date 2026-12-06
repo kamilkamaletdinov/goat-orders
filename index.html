@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="Форма заявки на домашнюю колбасу"><title>Домашняя колбаса · Заявка</title><link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="order.js"></script></head><body>
+<main><header><span class="brand">ДОМАШНЯЯ КОЛБАСА</span><h1>Оформить заявку</h1><p>Укажи, что и сколько нужно. Продавец свяжется с тобой, чтобы подтвердить заказ, стоимость и получение.</p></header>
+<section class="card"><p id="gate" role="status">Приём заявок пока не открыт.</p>
+<form id="order" hidden>
+<h2>Что заказываешь</h2><div id="items"></div><button id="add" class="secondary" type="button">Добавить позицию</button>
+<h2>Как с тобой связаться</h2>
+<div class="contacts"><label>Ник в Telegram<input name="telegram" required maxlength="33" placeholder="@username" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Номер телефона<input name="phone" type="tel" required maxlength="25" autocomplete="tel" placeholder="+7 900 000-00-00"></label></div>
+<label>Комментарий <span class="sub">(по желанию)</span><textarea name="note" rows="2" maxlength="400" placeholder="Например, когда удобно забрать"></textarea></label>
+<div class="honey" aria-hidden="true"><label>Не заполняй<input name="extra" tabindex="-1" autocomplete="off"></label></div>
+<label class="consent"><input name="consent" type="checkbox" required><span>Соглашаюсь на обработку контактных данных для связи по заявке. <a id="privacy" target="_blank" rel="noopener noreferrer">Условия обработки</a></span></label>
+<button id="submit" type="submit">Отправить заявку</button><p class="sub">На сайте не нужно ничего оплачивать.</p>
+</form><p id="result" class="result" role="status" hidden></p></section></main>
+<template id="row"><fieldset class="line"><label>Продукт<input name="product" required maxlength="100" placeholder="Например, козья колбаса"></label><label>Количество<input name="quantity" inputmode="decimal" required maxlength="8" placeholder="0,5"></label><label>Единица<select name="unit"><option value="kg">кг</option><option value="pcs">шт.</option></select></label><button class="remove quiet" type="button" aria-label="Убрать позицию">×</button></fieldset></template>
+</body></html>
